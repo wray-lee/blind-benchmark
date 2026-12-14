@@ -1,0 +1,24 @@
+{
+  "name": "blind-benchmark",
+  "version": "1.0.0",
+  "description": "Real-blind comparative peer review of a manuscript against published open-access papers using isolated headless reviewers",
+  "bin": {
+    "blind-benchmark": "./install.js"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "files": [
+    "install.js",
+    "install.ts",
+    "tsconfig.json",
+    "SKILL.md",
+    "blind-benchmark.json",
+    "run_blind.py"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT"
+}

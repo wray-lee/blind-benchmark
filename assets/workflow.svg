@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 524" width="100%" height="100%">
+  <defs>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.8" fill="#27272a" />
+    </pattern>
+  </defs>
+
+  <style>
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h2 { font-size: 13.5px; font-weight: 600; fill: #fafafa; }
+    .body { font-size: 11px; font-weight: 400; fill: #a1a1aa; }
+    .num { font-size: 11px; font-weight: 600; fill: #a1a1aa; }
+    .pill { font-size: 10px; font-weight: 500; fill: #d4d4d8; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="900" height="524" rx="12" fill="#09090b" stroke="#27272a" stroke-width="1" />
+  <rect x="1" y="1" width="898" height="522" rx="11" fill="url(#dot-grid)" opacity="0.65" />
+
+  <!-- Top Invocation Bar -->
+  <g transform="translate(36, 22)">
+    <rect width="828" height="36" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <text x="16" y="22" class="mono" font-size="11.5" fill="#818cf8">$</text>
+    <text x="32" y="22" class="mono" font-size="11.5" fill="#fafafa">/blind-benchmark  [manuscript + target venue tier]</text>
+    <rect x="646" y="7" width="170" height="22" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="731" y="21" class="mono pill" fill="#a1a1aa" text-anchor="middle">read-only on draft</text>
+  </g>
+
+  <!-- Vertical Spine -->
+  <line x1="60" y1="74" x2="60" y2="466" stroke="#27272a" stroke-width="1.5" />
+
+  <!-- Step 1 -->
+  <g transform="translate(36, 74)">
+    <circle cx="24" cy="37" r="13" fill="#141418" stroke="#3f3f46" stroke-width="1.2" />
+    <text x="24" y="41" class="mono num" fill="#38bdf8" text-anchor="middle">01</text>
+    <rect x="56" y="0" width="772" height="74" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <text x="76" y="25" class="sans h2">Scope &amp; Runner Self-Check</text>
+    <rect x="636" y="12" width="176" height="22" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="724" y="26" class="mono pill" text-anchor="middle">--check-config · --self-test</text>
+    <text x="76" y="45" class="sans body">Verify CLI isolation flags, pick an external scratch <tspan class="mono" fill="#d4d4d8">&lt;out-dir&gt;</tspan> outside git,</text>
+    <text x="76" y="61" class="sans body" fill="#71717a">and record field, target venue tier, and forbidden identifier terms.</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(36, 160)">
+    <circle cx="24" cy="37" r="13" fill="#141418" stroke="#3f3f46" stroke-width="1.2" />
+    <text x="24" y="41" class="mono num" text-anchor="middle">02</text>
+    <rect x="56" y="0" width="772" height="74" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <text x="76" y="25" class="sans h2">Select Open-Access Comparators</text>
+    <rect x="656" y="12" width="156" height="22" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="734" y="26" class="mono pill" text-anchor="middle">comparators.json</text>
+    <text x="76" y="45" class="sans body">Gather matching OA papers (PMC, arXiv, OpenReview, ACL, OpenAlex).</text>
+    <text x="76" y="61" class="sans body" fill="#71717a">Record title, venue, year, license, and selection rationale in <tspan class="mono" fill="#d4d4d8">comparators.json</tspan>.</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(36, 246)">
+    <circle cx="24" cy="37" r="13" fill="#141418" stroke="#3f3f46" stroke-width="1.2" />
+    <text x="24" y="41" class="mono num" text-anchor="middle">03</text>
+    <rect x="56" y="0" width="772" height="74" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <text x="76" y="25" class="sans h2">Extract Main Body &amp; De-Fingerprint</text>
+    <rect x="656" y="12" width="156" height="22" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="734" y="26" class="mono pill" text-anchor="middle">--audit-only</text>
+    <text x="76" y="45" class="sans body">Keep only Abstract, Intro, Results/Main, Discussion; strip methods, refs &amp; markup.</text>
+    <text x="76" y="61" class="sans body" fill="#71717a">Normalize headings and <tspan class="mono" fill="#d4d4d8">[ref]</tspan> tags; pass zero hard leak hits on <tspan class="mono" fill="#d4d4d8">--audit-only</tspan>.</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(36, 332)">
+    <circle cx="24" cy="37" r="13" fill="#18181b" stroke="#818cf8" stroke-width="1.2" />
+    <text x="24" y="41" class="mono num" fill="#818cf8" text-anchor="middle">04</text>
+    <rect x="56" y="0" width="772" height="74" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="1" />
+    <rect x="56" y="10" width="2.5" height="54" rx="1.25" fill="#818cf8" />
+    <text x="76" y="25" class="sans h2">Run Isolated Headless Review</text>
+    <rect x="646" y="12" width="166" height="22" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="729" y="26" class="mono pill" text-anchor="middle">verified_ok: true</text>
+    <text x="76" y="45" class="sans body">Shuffle into neutral temp dir; invoke <tspan class="mono" fill="#d4d4d8">claude -p --restricted --tools Read</tspan>.</text>
+    <text x="76" y="61" class="sans body" fill="#71717a">Verify transcript read coverage fail-closed, archive logs, then purge temp dirs.</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g transform="translate(36, 418)">
+    <circle cx="24" cy="37" r="13" fill="#141418" stroke="#34d399" stroke-width="1.2" />
+    <text x="24" y="41" class="mono num" fill="#34d399" text-anchor="middle">05</text>
+    <rect x="56" y="0" width="772" height="74" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <rect x="56" y="10" width="2.5" height="54" rx="1.25" fill="#34d399" />
+    <text x="76" y="25" class="sans h2">Unblind &amp; Write Action Plan</text>
+    <rect x="636" y="12" width="176" height="22" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="724" y="26" class="mono pill" fill="#34d399" text-anchor="middle">blind-benchmark-report.md</text>
+    <text x="76" y="45" class="sans body">Map <tspan class="mono" fill="#d4d4d8">blind-key*.json</tspan> back to real titles with 5-dimension scores &amp; asymmetries.</text>
+    <text x="76" y="61" class="sans body" fill="#71717a">Deliver verbatim critique and impact-ranked structural vs. scientific revisions.</text>
+  </g>
+</svg>

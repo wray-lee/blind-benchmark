@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="100%" height="100%">
+  <defs>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.8" fill="#27272a" />
+    </pattern>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#52525b" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#818cf8" />
+    </marker>
+  </defs>
+
+  <style>
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .kicker { font-size: 10px; font-weight: 600; fill: #71717a; letter-spacing: 0.08em; }
+    .h1 { font-size: 13.5px; font-weight: 600; fill: #fafafa; }
+    .h2 { font-size: 12.5px; font-weight: 600; fill: #f4f4f5; }
+    .body { font-size: 11px; font-weight: 400; fill: #a1a1aa; }
+    .code { font-size: 10.5px; font-weight: 500; fill: #d4d4d8; }
+    .tag { font-size: 10px; font-weight: 500; fill: #a1a1aa; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="900" height="486" rx="12" fill="#09090b" stroke="#27272a" stroke-width="1" />
+  <rect x="1" y="1" width="898" height="484" rx="11" fill="url(#dot-grid)" opacity="0.65" />
+
+  <!-- Top Header -->
+  <text x="36" y="34" class="mono kicker">BLIND-BENCHMARK · ISOLATED COMPARATIVE PEER REVIEW</text>
+  <line x1="36" y1="46" x2="864" y2="46" stroke="#18181b" stroke-width="1" />
+
+  <!-- ==================== ROW 1: INPUTS ==================== -->
+  <g transform="translate(36, 62)">
+    <rect width="404" height="88" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <circle cx="18" cy="23" r="3.2" fill="#38bdf8" />
+    <text x="28" y="27" class="sans h2">Draft Manuscript</text>
+    <rect x="274" y="13" width="116" height="20" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="332" y="27" class="mono tag" fill="#38bdf8" text-anchor="middle">read-only source</text>
+    <text x="16" y="50" class="sans body">Source in .tex, .md, or .pdf with target venue tier</text>
+    <text x="16" y="68" class="sans body" fill="#71717a">Forbidden identifiers listed via --forbid flags</text>
+  </g>
+
+  <g transform="translate(460, 62)">
+    <rect width="404" height="88" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <circle cx="18" cy="23" r="3.2" fill="#818cf8" />
+    <text x="28" y="27" class="sans h2">Open-Access Comparators</text>
+    <rect x="280" y="13" width="110" height="20" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="335" y="27" class="mono tag" fill="#d4d4d8" text-anchor="middle">default: 4 papers</text>
+    <text x="16" y="50" class="sans body">Published peers matched by topic, method &amp; tier</text>
+    <text x="16" y="68" class="sans body" fill="#71717a">PMC OA, arXiv, OpenReview, ACL, or OpenAlex</text>
+  </g>
+
+  <!-- Converging Connectors -->
+  <path d="M 238 150 L 238 168 L 450 168" fill="none" stroke="#3f3f46" stroke-width="1.25" />
+  <path d="M 662 150 L 662 168 L 450 168" fill="none" stroke="#3f3f46" stroke-width="1.25" />
+  <line x1="450" y1="168" x2="450" y2="188" stroke="#818cf8" stroke-width="1.4" marker-end="url(#arrow-accent)" />
+
+  <!-- ==================== ROW 2: ISOLATION ENGINE ==================== -->
+  <g transform="translate(36, 192)">
+    <rect width="828" height="128" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1" />
+    <rect x="0" y="12" width="2.5" height="104" rx="1.25" fill="#818cf8" />
+
+    <g transform="translate(20, 17)" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="6.5" width="10" height="7" rx="1.5" />
+      <path d="M4.5 6.5V4.5a3 3 0 0 1 6 0v2" />
+    </g>
+    <text x="44" y="29" class="mono h1">run_blind.py <tspan class="sans" fill="#a1a1aa" font-weight="400">· Normalization, Leak Audit &amp; Sandbox</tspan></text>
+    <rect x="642" y="13" width="170" height="22" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="727" y="28" class="mono tag" fill="#d4d4d8" text-anchor="middle">no CLAUDE.md / no MCP</text>
+
+    <!-- 3 Sub-cards -->
+    <g transform="translate(18, 46)">
+      <rect width="254" height="66" rx="6" fill="#111114" stroke="#27272a" stroke-width="1" />
+      <text x="14" y="22" class="sans h2">1. De-Fingerprint</text>
+      <text x="14" y="40" class="sans body">Keep main body only; strip refs</text>
+      <text x="14" y="56" class="sans body" fill="#71717a">Normalize headings &amp; [ref] tags</text>
+    </g>
+
+    <g transform="translate(287, 46)">
+      <rect width="254" height="66" rx="6" fill="#111114" stroke="#27272a" stroke-width="1" />
+      <text x="14" y="22" class="sans h2">2. Hard Leak Audit</text>
+      <text x="14" y="40" class="sans body">Aborts on DOIs, URLs, IDs, paths</text>
+      <text x="14" y="56" class="sans body" fill="#71717a">Checks --forbid &amp; broken words</text>
+    </g>
+
+    <g transform="translate(556, 46)">
+      <rect width="254" height="66" rx="6" fill="#111114" stroke="#27272a" stroke-width="1" />
+      <text x="14" y="22" class="sans h2">3. Neutral Sandbox</text>
+      <text x="14" y="40" class="sans body">Shuffles into paper-A..Z.txt</text>
+      <text x="14" y="56" class="mono code" fill="#34d399">--restricted --tools Read</text>
+    </g>
+  </g>
+
+  <!-- Diverging Connectors -->
+  <line x1="450" y1="320" x2="450" y2="338" stroke="#52525b" stroke-width="1.25" />
+  <line x1="238" y1="338" x2="662" y2="338" stroke="#3f3f46" stroke-width="1.25" />
+  <line x1="238" y1="338" x2="238" y2="354" stroke="#52525b" stroke-width="1.25" marker-end="url(#arrow-muted)" />
+  <line x1="662" y1="338" x2="662" y2="354" stroke="#52525b" stroke-width="1.25" marker-end="url(#arrow-muted)" />
+
+  <!-- ==================== ROW 3: VERIFICATION & UNBLINDED REPORT ==================== -->
+  <g transform="translate(36, 358)">
+    <rect width="404" height="88" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <text x="16" y="23" class="mono kicker" fill="#34d399">FAIL-CLOSED GATE</text>
+    <text x="16" y="44" class="sans h2">Transcript Verification &amp; Purge</text>
+    <text x="16" y="62" class="sans body">Requires full line coverage on paper-*.txt only;</text>
+    <text x="16" y="78" class="sans body" fill="#71717a">archives transcript then deletes neutral temp dirs</text>
+  </g>
+
+  <g transform="translate(460, 358)">
+    <rect width="404" height="88" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <text x="16" y="23" class="mono kicker" fill="#818cf8">UNBLINDED OUTPUT</text>
+    <text x="16" y="44" class="sans h2">blind-benchmark-report.md</text>
+    <text x="16" y="62" class="sans body">Maps blind-key*.json to 5-dimension scores,</text>
+    <text x="16" y="78" class="sans body" fill="#71717a">tier-readiness verdict, &amp; ranked revision plan</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="450" y="468" class="mono kicker" text-anchor="middle">NO AGENT SUBAGENTS FOR REVIEWERS · STRIPS CLAUDE ENV · VERIFIED_OK REQUIRED</text>
+</svg>
